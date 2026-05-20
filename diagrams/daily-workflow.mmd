@@ -1,0 +1,15 @@
+---
+title: Daily Workflow
+---
+flowchart LR
+    CAPTURE["Capture\nObsidian notes\nWeb Clipper\nMarp slides"]
+    RUN["Run pipeline\npython src/pipeline.py"]
+    REVIEW["Review\ngit diff\nVS Code"]
+    COMMIT["Commit\ngit add wiki/\ngit commit"]
+    SHARE["Share\nmarp --pptx\nmarp --pdf"]
+
+    CAPTURE -->|"new .md files"| RUN
+    RUN     -->|"wiki/ changes"| REVIEW
+    REVIEW  -->|"approved"| COMMIT
+    REVIEW  -->|"presentations"| SHARE
+    COMMIT  -->|"next session"| CAPTURE

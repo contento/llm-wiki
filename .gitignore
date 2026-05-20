@@ -1,0 +1,36 @@
+# Local config (contains vault paths)
+config/settings.yaml
+
+# Raw source binaries — track only .md, .txt, .gitkeep
+raw/pdf/*.pdf
+raw/html/*.html
+raw/html/*.htm
+raw/images/*.png
+raw/images/*.jpg
+raw/images/*.jpeg
+raw/images/*.webp
+raw/images/*.gif
+raw/images/screenshots/
+raw/images/whiteboards/
+raw/images/diagrams/
+raw/images/scans/
+raw/docs/*.docx
+raw/docs/*.xlsx
+raw/docs/*.pptx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Output (commit separately or not at all)
+wiki/
+
+# Diagram exports (regenerate with diagrams/generate.sh)
+diagrams/dist/
+
+# OS
+.DS_Store
+Thumbs.db

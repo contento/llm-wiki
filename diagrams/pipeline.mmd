@@ -1,0 +1,25 @@
+---
+title: wiki-llm Pipeline
+---
+flowchart TD
+    VAULT["Obsidian Vault\ndaily notes · meeting notes\nproject briefs · marp slides"]
+    RAW["raw/ staging area\nweb · pdf · html · images · docs"]
+
+    VAULT --> INGEST
+    RAW   --> INGEST
+
+    INGEST["ingestion.py\nwalk vault · parse frontmatter · classify"]
+
+    INGEST --> SUM
+
+    subgraph PIPELINE["LLM Pipeline  ·  Claude API  ·  prompts/*.md"]
+        SUM["Summarize\nprompts/summarize.md"]
+        TASK["Extract Tasks & Decisions\nprompts/task_extract.md"]
+        SYN["Synthesize\nprompts/synthesize.md"]
+        WRITE["Wiki Update\nsrc/writer.py"]
+        SUM --> TASK --> SYN --> WRITE
+    end
+
+    WRITE --> OVR["wiki/overview.md"]
+    WRITE --> TSK["wiki/tasks.md"]
+    WRITE --> TOPIC["wiki/&lt;topic&gt;.md\n[[wikilinks]]"]

@@ -1,0 +1,31 @@
+---
+title: Automation Options
+---
+flowchart TD
+    subgraph TRIGGERS["Triggers"]
+        SCHED["Schedule\n18:00 daily"]
+        WEBHOOK["Webhook\nvault sync event"]
+    end
+
+    subgraph RUNNER["Runner — choose one"]
+        N8N["n8n workflow"]
+        CRON["cron / Task Scheduler"]
+        COWORK["Claude Cowork\nscheduled prompt"]
+    end
+
+    subgraph ACTIONS["Actions"]
+        PIPE["python src/pipeline.py"]
+        GIT["git commit wiki/"]
+        NOTIFY["Notify team\nSlack · Teams · Email"]
+    end
+
+    SCHED   --> N8N
+    WEBHOOK --> N8N
+    SCHED   --> CRON
+    SCHED   --> COWORK
+
+    N8N    --> PIPE
+    CRON   --> PIPE
+    COWORK --> PIPE
+
+    PIPE --> GIT --> NOTIFY

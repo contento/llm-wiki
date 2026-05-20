@@ -1,0 +1,28 @@
+---
+title: Content Intake Sources
+---
+flowchart LR
+    subgraph VAULT["Obsidian Vault"]
+        DN["Daily Notes"]
+        MN["Meeting Notes"]
+        PB["Project Briefs"]
+        MS["Marp Slides"]
+    end
+
+    subgraph RAW["raw/ Staging"]
+        WC["web/\nWeb Clipper .md"]
+        PD["pdf/\nPDF documents"]
+        HT["html/\nSaved pages"]
+        IM["images/\nScreenshots · diagrams"]
+        DC["docs/\nOffice → .md"]
+        MAN["manual/\nPaste dumps"]
+    end
+
+    subgraph BROWSER["Browser"]
+        EXT["Obsidian\nWeb Clipper\nextension"]
+    end
+
+    PAGE["Any web page"] --> EXT
+    EXT -->|"saves as .md"| WC
+    VAULT --> INGEST["ingestion.py"]
+    RAW   --> INGEST

@@ -1,0 +1,59 @@
+# llm-wiki configuration
+# Copy this file to settings.yaml and fill in your local paths.
+# settings.yaml is gitignored — never commit personal vault paths.
+
+vault:
+  # Absolute path to your Obsidian vault root
+  path: /path/to/your/obsidian/vault
+
+  # Subdirectories to skip during ingestion
+  exclude_dirs:
+    - .obsidian
+    - .trash
+    - templates
+    - archive
+
+  # Only process files modified in the last N days (0 = all files)
+  incremental_days: 0
+
+sources:
+  # Path to the raw/ staging area (relative to this repo, or absolute)
+  # This is the intake folder for web clips, PDFs, HTML pages, images, etc.
+  raw_path: ./raw
+
+  # Which raw source types to process (comment out types not yet supported)
+  enabled:
+    - web       # raw/web/ — Obsidian Web Clipper .md outputs
+    - pdf       # raw/pdf/ — PDF documents (requires pdfplumber)
+    - html      # raw/html/ — saved HTML pages (requires beautifulsoup4)
+    - docs      # raw/docs/ — converted Office documents
+    - manual    # raw/manual/ — ad-hoc captures
+  # - images    # raw/images/ — vision/OCR (planned, requires claude vision)
+
+output:
+  # Where to write the generated wiki pages
+  wiki_path: ./wiki
+
+  # Overwrite existing wiki pages without prompting (false = dry-run + confirm)
+  auto_write: false
+
+model:
+  # Claude model ID
+  id: claude-sonnet-4-6
+
+  # Max tokens for LLM responses
+  max_tokens: 4096
+
+  # Enable Anthropic prompt caching on system prompts
+  prompt_caching: true
+
+pipeline:
+  # Stages to run in order. Comment out stages you don't need.
+  stages:
+    - summarize
+    - task_extract
+    - synthesize
+    - wiki_update
+
+  # Max source documents to process per run (0 = unlimited)
+  batch_limit: 0
